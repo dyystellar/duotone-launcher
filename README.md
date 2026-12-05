@@ -1,4 +1,10 @@
-<h1 align="center">Angel Aura Amethyst</h1>
+<h1 align="center">Duotone Launcher</h1>
+
+> **Duotone Launcher is an unofficial fork of [Amethyst-Android](https://github.com/AngelAuraMC/Amethyst-Android) by AngelAuraMC, which is based on [PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher) and [Boardwalk](https://github.com/zhuowei/Boardwalk).**
+> It is not an official Amethyst or PojavLauncher release and is not affiliated with them, Mojang, or Microsoft.
+> Licensed under GNU LGPLv3 like upstream. The original license, notices and credits are kept below. Changes in this fork: black-and-white theme, app name, and Microsoft sign-in through Microsoft Edge.
+> You need your own copy of Minecraft: Java Edition. This project is not an official Minecraft product.
+
 
 <img src="https://github.com/AngelAuraMC/Amethyst-Android/blob/v3_openjdk/app_pojavlauncher/src/main/assets/amethyst.png" align="left" width="130" height="130" alt="Amethyst logo">
 
