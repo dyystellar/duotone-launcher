@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Duotone: unique names so no other string file or build setting can override them -->
+    <string name="duotone_app_name" translatable="false">Duotone Launcher</string>
+    <string name="duotone_short_name" translatable="false">Duotone</string>
+</resources>
