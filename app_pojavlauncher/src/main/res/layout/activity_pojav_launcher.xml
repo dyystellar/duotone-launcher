@@ -14,10 +14,10 @@
         android:layout_height="@dimen/_52sdp"
         android:layout_marginStart="@dimen/_17sdp"
         android:layout_marginTop="@dimen/_8sdp"
-        android:layout_marginEnd="@dimen/_8sdp"
+        android:layout_marginEnd="@dimen/_17sdp"
         android:background="@drawable/duotone_surface"
         android:clipToOutline="true"
-        app:layout_constraintEnd_toStartOf="@id/setting_button"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
@@ -31,6 +31,7 @@
 
     <ImageButton
         android:id="@+id/setting_button"
+        android:visibility="gone"
         android:layout_width="@dimen/_52sdp"
         android:layout_height="@dimen/_52sdp"
         android:layout_marginTop="@dimen/_8sdp"
@@ -55,6 +56,15 @@
         android:id="@+id/progress_layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:layout_constraintBottom_toBottomOf="parent" />
+        app:layout_constraintBottom_toTopOf="@id/bottom_nav" />
+
+    <!-- Duotone bottom navigation (Material 3 pill indicator) -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottom_nav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:labelVisibilityMode="labeled"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:menu="@menu/duotone_bottom_nav" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
