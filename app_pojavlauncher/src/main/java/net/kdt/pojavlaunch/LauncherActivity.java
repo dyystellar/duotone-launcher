@@ -33,6 +33,7 @@ import androidx.fragment.app.FragmentManager;
 
 import com.kdt.mcgui.ProgressLayout;
 import com.kdt.mcgui.mcAccountSpinner;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import net.kdt.pojavlaunch.contracts.OpenDocumentWithExtension;
 import net.kdt.pojavlaunch.extra.ExtraConstants;
@@ -152,6 +153,7 @@ public class LauncherActivity extends BaseActivity {
     private ProgressServiceKeeper mProgressServiceKeeper;
     private ModloaderInstallTracker mInstallTracker;
     private NotificationManager mNotificationManager;
+    private BottomNavigationView mBottomNav;
 
     /* Allows to switch from one button "type" to another */
     private final FragmentManager.FragmentLifecycleCallbacks mFragmentCallbackListener = new FragmentManager.FragmentLifecycleCallbacks() {
@@ -159,6 +161,14 @@ public class LauncherActivity extends BaseActivity {
         public void onFragmentResumed(@NonNull FragmentManager fm, @NonNull Fragment f) {
             mSettingsButton.setImageDrawable(ContextCompat.getDrawable(getBaseContext(), f instanceof MainMenuFragment
                     ? R.drawable.ic_menu_settings : R.drawable.ic_menu_home));
+            // Keep the bottom navigation in sync with the visible screen
+            if (mBottomNav != null) {
+                int target = f instanceof LauncherPreferenceFragment ? R.id.nav_settings
+                        : f instanceof MainMenuFragment ? R.id.nav_play : -1;
+                if (target != -1 && mBottomNav.getSelectedItemId() != target) {
+                    mBottomNav.setSelectedItemId(target);
+                }
+            }
         }
     };
 
@@ -345,6 +355,7 @@ public class LauncherActivity extends BaseActivity {
         );
         getWindow().setBackgroundDrawable(null);
         bindViews();
+        setupBottomNav();
         checkNotificationPermission();
         mNotificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
         ProgressKeeper.addTaskCountListener(mDoubleLaunchPreventionListener);
@@ -443,6 +454,22 @@ public class LauncherActivity extends BaseActivity {
             return fragment;
         }
         return null;
+    }
+
+    private void setupBottomNav() {
+        mBottomNav = findViewById(R.id.bottom_nav);
+        mBottomNav.setOnItemSelectedListener(item -> {
+            Fragment current = getSupportFragmentManager().findFragmentById(mFragmentView.getId());
+            int id = item.getItemId();
+            if (id == R.id.nav_play) {
+                if (!(current instanceof MainMenuFragment)) Tools.backToMainMenu(this);
+            } else if (id == R.id.nav_settings) {
+                if (!(current instanceof LauncherPreferenceFragment)) {
+                    Tools.swapFragment(this, LauncherPreferenceFragment.class, SETTING_FRAGMENT_TAG, null);
+                }
+            }
+            return true;
+        });
     }
 
     private void checkNotificationPermission() {
