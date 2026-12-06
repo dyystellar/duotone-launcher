@@ -15,7 +15,8 @@
         android:layout_marginStart="@dimen/_17sdp"
         android:layout_marginTop="@dimen/_8sdp"
         android:layout_marginEnd="@dimen/_8sdp"
-        android:background="@drawable/duotone_card"
+        android:background="@drawable/duotone_surface"
+        android:clipToOutline="true"
         app:layout_constraintEnd_toStartOf="@id/setting_button"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
