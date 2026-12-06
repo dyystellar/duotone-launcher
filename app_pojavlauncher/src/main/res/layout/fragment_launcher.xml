@@ -30,7 +30,7 @@
 				android:layout_height="wrap_content"
 				android:layout_marginBottom="@dimen/_8sdp"
 				android:fontFamily="@font/noto_sans_bold"
-				android:text="Ready when\nyou are"
+				android:text="Welcome to\nDuotone Launcher"
 				android:textColor="@color/primary_text"
 				android:textSize="30sp"
 				tools:ignore="HardcodedText" />
