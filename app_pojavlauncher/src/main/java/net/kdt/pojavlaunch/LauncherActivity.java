@@ -52,6 +52,7 @@ import net.kdt.pojavlaunch.modloaders.modpacks.api.ModpackInstaller;
 import net.kdt.pojavlaunch.modloaders.modpacks.api.NotificationDownloadListener;
 import net.kdt.pojavlaunch.modloaders.modpacks.imagecache.IconCacheJanitor;
 import net.kdt.pojavlaunch.prefs.LauncherPreferences;
+import net.kdt.pojavlaunch.recording.RecordingsFragment;
 import net.kdt.pojavlaunch.prefs.screens.LauncherPreferenceFragment;
 import net.kdt.pojavlaunch.progresskeeper.ProgressKeeper;
 import net.kdt.pojavlaunch.progresskeeper.TaskCountListener;
@@ -164,6 +165,7 @@ public class LauncherActivity extends BaseActivity {
             // Keep the bottom navigation in sync with the visible screen
             if (mBottomNav != null) {
                 int target = f instanceof LauncherPreferenceFragment ? R.id.nav_settings
+                        : f instanceof RecordingsFragment ? R.id.nav_recordings
                         : f instanceof MainMenuFragment ? R.id.nav_play : -1;
                 if (target != -1 && mBottomNav.getSelectedItemId() != target) {
                     mBottomNav.setSelectedItemId(target);
@@ -463,6 +465,10 @@ public class LauncherActivity extends BaseActivity {
             int id = item.getItemId();
             if (id == R.id.nav_play) {
                 if (!(current instanceof MainMenuFragment)) Tools.backToMainMenu(this);
+            } else if (id == R.id.nav_recordings) {
+                if (!(current instanceof RecordingsFragment)) {
+                    Tools.swapFragment(this, RecordingsFragment.class, RecordingsFragment.TAG, null);
+                }
             } else if (id == R.id.nav_settings) {
                 if (!(current instanceof LauncherPreferenceFragment)) {
                     Tools.swapFragment(this, LauncherPreferenceFragment.class, SETTING_FRAGMENT_TAG, null);
