@@ -259,9 +259,17 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
 
 
             // Menu
+            String[] baseMenu = getResources().getStringArray(R.array.menu_ingame);
+            java.util.List<String> menuItems = new java.util.ArrayList<>(java.util.Arrays.asList(baseMenu));
+            menuItems.add("Record screen");
+            final int recordIndex = baseMenu.length;
             gameActionArrayAdapter = new ArrayAdapter<>(this,
-                    android.R.layout.simple_list_item_1, getResources().getStringArray(R.array.menu_ingame));
+                    android.R.layout.simple_list_item_1, menuItems);
             gameActionClickListener = (parent, view, position, id) -> {
+                if (position == recordIndex) {
+                    // Duotone: start or stop the screen recording (asks for permission first time)
+                    startActivity(new android.content.Intent(this, net.kdt.pojavlaunch.recording.RecordingToggleActivity.class));
+                }
                 switch(position) {
                     case 0: dialogForceClose(MainActivity.this); break;
                     case 1: openLogOutput(); break;

@@ -33,7 +33,7 @@ import androidx.fragment.app.FragmentManager;
 
 import com.kdt.mcgui.ProgressLayout;
 import com.kdt.mcgui.mcAccountSpinner;
-import com.google.android.material.bottomnavigation.BottomNavigationView;
+import net.kdt.pojavlaunch.ui.DuotoneNavBar;
 
 import net.kdt.pojavlaunch.contracts.OpenDocumentWithExtension;
 import net.kdt.pojavlaunch.extra.ExtraConstants;
@@ -52,6 +52,7 @@ import net.kdt.pojavlaunch.modloaders.modpacks.api.ModpackInstaller;
 import net.kdt.pojavlaunch.modloaders.modpacks.api.NotificationDownloadListener;
 import net.kdt.pojavlaunch.modloaders.modpacks.imagecache.IconCacheJanitor;
 import net.kdt.pojavlaunch.prefs.LauncherPreferences;
+import net.kdt.pojavlaunch.browse.ContentBrowserFragment;
 import net.kdt.pojavlaunch.recording.RecordingsFragment;
 import net.kdt.pojavlaunch.prefs.screens.LauncherPreferenceFragment;
 import net.kdt.pojavlaunch.progresskeeper.ProgressKeeper;
@@ -154,7 +155,7 @@ public class LauncherActivity extends BaseActivity {
     private ProgressServiceKeeper mProgressServiceKeeper;
     private ModloaderInstallTracker mInstallTracker;
     private NotificationManager mNotificationManager;
-    private BottomNavigationView mBottomNav;
+    private DuotoneNavBar mBottomNav;
 
     /* Allows to switch from one button "type" to another */
     private final FragmentManager.FragmentLifecycleCallbacks mFragmentCallbackListener = new FragmentManager.FragmentLifecycleCallbacks() {
@@ -166,6 +167,7 @@ public class LauncherActivity extends BaseActivity {
             if (mBottomNav != null) {
                 int target = f instanceof LauncherPreferenceFragment ? R.id.nav_settings
                         : f instanceof RecordingsFragment ? R.id.nav_recordings
+                        : (f instanceof ContentBrowserFragment || f instanceof net.kdt.pojavlaunch.fragments.SearchModFragment) ? R.id.nav_browse
                         : f instanceof MainMenuFragment ? R.id.nav_play : -1;
                 if (target != -1 && mBottomNav.getSelectedItemId() != target) {
                     mBottomNav.setSelectedItemId(target);
@@ -460,11 +462,14 @@ public class LauncherActivity extends BaseActivity {
 
     private void setupBottomNav() {
         mBottomNav = findViewById(R.id.bottom_nav);
-        mBottomNav.setOnItemSelectedListener(item -> {
+        mBottomNav.setOnItemSelectedListener(id -> {
             Fragment current = getSupportFragmentManager().findFragmentById(mFragmentView.getId());
-            int id = item.getItemId();
             if (id == R.id.nav_play) {
                 if (!(current instanceof MainMenuFragment)) Tools.backToMainMenu(this);
+            } else if (id == R.id.nav_browse) {
+                if (!(current instanceof ContentBrowserFragment)) {
+                    Tools.swapFragment(this, ContentBrowserFragment.class, ContentBrowserFragment.TAG, null);
+                }
             } else if (id == R.id.nav_recordings) {
                 if (!(current instanceof RecordingsFragment)) {
                     Tools.swapFragment(this, RecordingsFragment.class, RecordingsFragment.TAG, null);
