@@ -34,6 +34,7 @@
         <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.Duotone.Small</item>
         <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.Duotone.Medium</item>
         <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.Duotone.Large</item>
+        <item name="listPopupWindowStyle">@style/Widget.Duotone.ListPopupWindow</item>
         <item name="windowNoTitle">true</item>
         <item name="windowActionBar">false</item>
         <item name="android:windowContentOverlay">@null</item>
@@ -56,6 +57,17 @@
     <style name="ShapeAppearance.Duotone.Large" parent="ShapeAppearance.Material3.LargeComponent">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">28dp</item>
+    </style>
+
+    <!-- Duotone dropdowns (profile picker, account picker): rounded surface that slides in -->
+    <style name="Duotone.PopupAnim" parent="@android:style/Animation">
+        <item name="android:windowEnterAnimation">@anim/duotone_popup_in</item>
+        <item name="android:windowExitAnimation">@anim/duotone_popup_out</item>
+    </style>
+    <style name="Widget.Duotone.ListPopupWindow" parent="Widget.Material3.PopupMenu.ListPopupWindow">
+        <item name="android:popupBackground">@drawable/duotone_popup_bg</item>
+        <item name="android:popupAnimationStyle">@style/Duotone.PopupAnim</item>
+        <item name="android:dropDownSelector">@drawable/duotone_popup_item_selector</item>
     </style>
 
     <style name="LauncherFragment_Divider">
