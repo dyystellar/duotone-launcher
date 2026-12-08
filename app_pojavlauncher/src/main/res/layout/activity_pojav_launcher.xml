@@ -58,13 +58,12 @@
         android:layout_height="wrap_content"
         app:layout_constraintBottom_toTopOf="@id/bottom_nav" />
 
-    <!-- Duotone bottom navigation (Material 3 pill indicator) -->
-    <com.google.android.material.bottomnavigation.BottomNavigationView
+    <!-- Duotone bottom navigation: the pill slides between items -->
+    <net.kdt.pojavlaunch.ui.DuotoneNavBar
         android:id="@+id/bottom_nav"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:labelVisibilityMode="labeled"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:menu="@menu/duotone_bottom_nav" />
+        android:background="#101010"
+        app:layout_constraintBottom_toBottomOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

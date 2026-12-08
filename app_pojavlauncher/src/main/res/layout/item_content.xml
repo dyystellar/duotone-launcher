@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/_8sdp"
+    android:background="@drawable/duotone_surface"
+    android:orientation="vertical"
+    android:padding="@dimen/_15sdp">
+
+    <TextView
+        android:id="@+id/item_content_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:fontFamily="@font/noto_sans_bold"
+        android:singleLine="true"
+        android:textColor="@color/primary_text"
+        android:textSize="17sp" />
+
+    <TextView
+        android:id="@+id/item_content_desc"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:maxLines="2"
+        android:textColor="@color/secondary_text"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/item_content_meta"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_1sdp"
+        android:layout_marginBottom="@dimen/_8sdp"
+        android:textColor="@color/secondary_text"
+        android:textSize="12sp" />
+
+    <com.kdt.mcgui.MineButton
+        android:id="@+id/item_content_install"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_52sdp"
+        android:text="Install"
+        android:textAllCaps="false"
+        tools:ignore="HardcodedText" />
+</LinearLayout>
