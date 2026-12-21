@@ -180,6 +180,8 @@ android {
     packagingOptions {
         jniLibs {
             useLegacyPackaging = true
+            // Duotone: Starling and Amethyst may both ship the C++ runtime
+            pickFirsts += ['**/libc++_shared.so']
             // If you're debugging mesa libs, put them here, android will strip them
             // and not properly link to source files, very smart android studio.
             keepDebugSymbols += ['**/libcutils.so']
@@ -221,6 +223,11 @@ dependencies {
     // implementation 'com.wu-man:android-bsf-api:3.1.3'
     implementation 'androidx.preference:preference:1.2.0'
     implementation 'com.google.android.material:material:1.12.0'
+
+    // Duotone: Starling (Rust engine), present only in builds where scripts/embed_starling.py ran
+    if (findProject(':starling-android') != null) {
+        implementation project(':starling-android')
+    }
     //implementation 'androidx.core:core:1.7.0'
     implementation 'androidx.drawerlayout:drawerlayout:1.2.0'
     implementation 'androidx.viewpager2:viewpager2:1.1.0-beta01'
