@@ -24,3 +24,6 @@ include ':arc_dns_injector'
 include ':MioLibPatcher'
 include ':forge_installer'
 include ':androidnsbypass'
+if (file('starling-android/src/main/AndroidManifest.xml').exists()) {
+    include ':starling-android'
+}
