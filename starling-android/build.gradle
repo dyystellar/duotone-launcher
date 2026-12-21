@@ -1,1 +1,24 @@
+// Duotone: Starling (Rust engine) as a library module. Its sources, resources, manifest, native
+// libraries and assets are assembled by scripts/embed_starling.py (see the Android CI workflow),
+// so this module only exists in builds where that script ran.
+plugins {
+    id 'com.android.library'
+}
 
+android {
+    namespace = 'io.github.juanluci.starling'
+    compileSdk = 37
+
+    defaultConfig {
+        minSdkVersion 21
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        abortOnError = false
+    }
+}
